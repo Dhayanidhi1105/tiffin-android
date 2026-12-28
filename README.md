@@ -88,3 +88,31 @@ I would add search and filter options to help users find kitchens based on cuisi
 
 These features would improve the application's usability and make the ordering experience more convenient.
 
+
+# Task 4 – AI Usage Reflection
+
+### 1. How much of the code was AI-assisted?
+
+Approximately 50–70% of the development was AI-assisted. I used AI mainly to understand concepts, get implementation suggestions, debug issues, and improve the code structure. I reviewed the suggestions and tested the implementation before using them in the project.
+
+### 2. What was the most useful prompt you gave AI?
+
+One of my most useful prompts was:
+
+"I am developing an Android application using Kotlin and Jetpack Compose with MVVM architecture. Help me build the application step by step. Before suggesting code, explain the purpose of each component, why it is needed, and how it connects with the other layers. Follow Android development best practices, keep the implementation simple and maintainable, and help me understand the code rather than just providing a solution. Also, review potential issues and suggest improvements where necessary."
+
+This helped me understand how to structure the kitchen list screen, use ViewModel for managing UI data, and connect the UI with the application logic.
+
+### 3. Did AI make any mistakes? How did you identify and fix them?
+
+Yes. During development, AI suggested an implementation that did not properly preserve the selected kitchen when the Activity was recreated.
+
+I noticed the issue while testing screen rotation. I reviewed the state-handling logic and updated it to use `rememberSaveable` for the selected kitchen ID. I then tested the application again to check that the selected kitchen was restored correctly.
+
+### 4. What did you implement or verify yourself?
+
+I personally tested the application on both the Android emulator and a physical Redmi device. I checked the kitchen listing, kitchen details, subscription flow, and application behaviour after screen rotation and reopening.
+
+I also verified the analytics events in Android Studio Logcat to make sure the expected events were being recorded.
+
+Using AI helped me work faster, but testing the application and checking whether the suggested implementation actually worked were my responsibilities.
