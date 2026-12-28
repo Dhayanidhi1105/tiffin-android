@@ -1,0 +1,111 @@
+
+[
+  {
+    "id": 1,
+    "name": "Amma's Kitchen",
+    "cuisine": "South Indian",
+    "price": 80,
+    "isVegetarian": true,
+    "rating": 4.5,
+    "weeklyMenu": ["Idli and Sambar", "Lemon Rice", "South Indian Meals", "Dosa", "Pongal", "Curd Rice", "Chapati"]
+  },
+  {
+    "id": 2,
+    "name": "Annapoorna Home Foods",
+    "cuisine": "Tamil Meals",
+    "price": 100,
+    "isVegetarian": true,
+    "rating": 4.7,
+    "weeklyMenu": ["Mini Meals", "Sambar Rice", "Rasam Rice", "Vegetable Biryani", "Curd Rice", "Poori", "Chapati"]
+  },
+  {
+    "id": 3,
+    "name": "Spice Hub",
+    "cuisine": "North Indian",
+    "price": 120,
+    "isVegetarian": false,
+    "rating": 4.3,
+    "weeklyMenu": ["Chicken Curry", "Paneer Rice", "Chicken Biryani", "Dal Rice", "Egg Curry", "Roti and Curry", "Veg Pulao"]
+  },
+  {
+    "id": 4,
+    "name": "Healthy Bowl",
+    "cuisine": "Healthy Food",
+    "price": 110,
+    "isVegetarian": true,
+    "rating": 4.6,
+    "weeklyMenu": ["Millet Rice", "Vegetable Salad", "Ragi Dosa", "Sprouts Bowl", "Brown Rice", "Vegetable Soup", "Chapati"]
+  },
+  {
+    "id": 5,
+    "name": "Grandma's Recipes",
+    "cuisine": "Traditional Tamil",
+    "price": 90,
+    "isVegetarian": true,
+    "rating": 4.8,
+    "weeklyMenu": ["Vatha Kuzhambu Rice", "Lemon Rice", "Tomato Rice", "Keerai Rice", "Sambar Meals", "Puli Sadam", "Curd Rice"]
+  },
+  {
+    "id": 6,
+    "name": "Coastal Kitchen",
+    "cuisine": "Coastal",
+    "price": 140,
+    "isVegetarian": false,
+    "rating": 4.4,
+    "weeklyMenu": ["Fish Curry Rice", "Egg Rice", "Fish Fry Meals", "Chicken Curry", "Prawn Rice", "Vegetable Meals", "Chapati"]
+  },
+  {
+    "id": 7,
+    "name": "Daily Dose Kitchen",
+    "cuisine": "Home Style",
+    "price": 85,
+    "isVegetarian": true,
+    "rating": 4.2,
+    "weeklyMenu": ["Sambar Rice", "Rasam Meals", "Idli", "Upma", "Pongal", "Tomato Rice", "Curd Rice"]
+  },
+  {
+    "id": 8,
+    "name": "Royal Biryani House",
+    "cuisine": "Biryani",
+    "price": 150,
+    "isVegetarian": false,
+    "rating": 4.6,
+    "weeklyMenu": ["Chicken Biryani", "Egg Biryani", "Veg Biryani", "Chicken Rice", "Paneer Biryani", "Chicken Meals", "Jeera Rice"]
+  },
+  {
+    "id": 9,
+    "name": "Green Leaf Kitchen",
+    "cuisine": "Vegetarian",
+    "price": 95,
+    "isVegetarian": true,
+    "rating": 4.5,
+    "weeklyMenu": ["Veg Meals", "Chapati Kurma", "Pongal", "Idli", "Vegetable Pulao", "Dosa", "Curd Rice"]
+  },
+  {
+    "id": 10,
+    "name": "Village Food Corner",
+    "cuisine": "Traditional",
+    "price": 100,
+    "isVegetarian": false,
+    "rating": 4.7,
+    "weeklyMenu": ["Country Chicken Curry", "Egg Curry", "Veg Meals", "Fish Curry", "Chicken Biryani", "Rasam Rice", "Chapati"]
+  },
+  {
+    "id": 11,
+    "name": "Fresh Start Kitchen",
+    "cuisine": "Healthy Meals",
+    "price": 115,
+    "isVegetarian": true,
+    "rating": 4.3,
+    "weeklyMenu": ["Oats Bowl", "Millet Meals", "Ragi Dosa", "Vegetable Rice", "Sprouts Salad", "Idli", "Chapati"]
+  },
+  {
+    "id": 12,
+    "name": "Home Chef Kitchen",
+    "cuisine": "Multi Cuisine",
+    "price": 130,
+    "isVegetarian": false,
+    "rating": 4.9,
+    "weeklyMenu": ["Chicken Meals", "Paneer Rice", "Egg Curry", "Chicken Biryani", "Veg Pulao", "Fish Meals", "Chapati"]
+  }
+]
