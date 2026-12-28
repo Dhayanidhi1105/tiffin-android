@@ -40,3 +40,51 @@ After going through the given code, I found four issues that could affect the ap
 I would move the data-loading logic into a ViewModel and use a Repository to handle data retrieval. I would expose the kitchen list using `StateFlow` so the UI can observe updates. I would also add loading and error states to give users proper feedback when data is being loaded or when something goes wrong.
 
 This would make the application more reliable, secure, and easier to maintain.
+
+
+
+---
+
+# Task 3 – Release Notes
+
+## Tiffin Android App – Release Notes
+
+### 1. Testing Performed
+
+I tested the application on a Pixel 8 Android emulator and a physical Redmi device to check how the application works in different environments.
+
+During testing, I verified the following:
+
+- Checked whether all 12 kitchens were displayed correctly.
+- Opened kitchen details and verified the weekly menu.
+- Checked whether the Paywall appeared on the third app launch.
+- Verified that clicking the Subscribe button opened the Paywall.
+- Completed the simulated ₹1 trial purchase and checked whether the paid status was saved.
+- Tested the application after screen rotation.
+- Force-stopped and reopened the application to verify that the subscription status was retained.
+- Checked analytics events in Android Studio Logcat.
+
+### 2. Handling a Production Issue
+
+If a critical issue occurs after release, especially at 11 PM, I would first check the application logs and crash reports to understand what went wrong.
+
+For example, if users are unable to complete the subscription process, I would try to reproduce the issue and identify its root cause.
+
+If the issue affects many users and cannot be fixed immediately, I would inform the team and recommend rolling back to the previous stable version. After identifying and fixing the problem, I would test the changes before releasing an updated version.
+
+### 3. Next Three Features
+
+**1. Real Payment Integration**
+
+I would integrate a secure payment solution so users can purchase subscriptions and manage their payments.
+
+**2. Delivery Slot Selection**
+
+I would allow subscribed users to choose convenient delivery times for their daily tiffin.
+
+**3. Search and Filters**
+
+I would add search and filter options to help users find kitchens based on cuisine, price, rating, and food preference.
+
+These features would improve the application's usability and make the ordering experience more convenient.
+
