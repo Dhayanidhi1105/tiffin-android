@@ -15,10 +15,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-
+import com.dhaya.tiffin.data.model.Kitchen
 @Composable
 fun KitchenListScreen(
     viewModel: KitchenViewModel,
+    onKitchenClick: (Kitchen) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -106,7 +107,9 @@ fun KitchenListScreen(
                     items = uiState.kitchens,
                     key = { kitchen -> kitchen.id }
                 ) { kitchen ->
-                    KitchenCard(kitchen = kitchen)
+                    KitchenCard(kitchen = kitchen,onClick = {
+                        onKitchenClick(kitchen)
+                    })
                 }
             }
         }

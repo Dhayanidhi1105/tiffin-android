@@ -18,9 +18,11 @@ import com.dhaya.tiffin.data.model.Kitchen
 @Composable
 fun KitchenCard(
     kitchen: Kitchen,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
 ) {
     Card(
+        onClick = onClick,
         modifier = modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface
