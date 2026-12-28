@@ -16,7 +16,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.dhaya.tiffin.data.local.SubscriptionPreferences
-import com.dhaya.tiffin.data.model.Kitchen
 import com.dhaya.tiffin.presentation.analytics.LogcatAnalytics
 import com.dhaya.tiffin.presentation.kitchendetails.KitchenDetailsScreen
 import com.dhaya.tiffin.presentation.kitchenlist.KitchenListScreen
@@ -46,8 +45,12 @@ class MainActivity : ComponentActivity() {
 
                 val coroutineScope = rememberCoroutineScope()
 
-                var selectedKitchen by remember {
-                    mutableStateOf<Kitchen?>(null)
+                // Observe kitchen data so a saved kitchen ID can be restored.
+                val kitchenUiState by kitchenViewModel.uiState.collectAsState()
+
+                // Save only the kitchen ID, not the complete Kitchen object.
+                var selectedKitchenId by rememberSaveable {
+                    mutableStateOf<Int?>(null)
                 }
 
                 var showPaywall by rememberSaveable {
@@ -60,6 +63,10 @@ class MainActivity : ComponentActivity() {
 
                 var isReady by rememberSaveable {
                     mutableStateOf(false)
+                }
+
+                val selectedKitchen = selectedKitchenId?.let { id ->
+                    kitchenUiState.kitchens.find { it.id == id }
                 }
 
                 LaunchedEffect(Unit) {
@@ -88,90 +95,86 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize()
                 ) { innerPadding ->
 
-                    if (!isReady) {
+                    when {
 
-                        Box(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .padding(innerPadding),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            CircularProgressIndicator()
+                        // Wait until subscription information is loaded.
+                        !isReady -> {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .padding(innerPadding),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                CircularProgressIndicator()
+                            }
                         }
 
-                    } else {
+                        // Screen 3: Paywall
+                        showPaywall && !isPaid -> {
+                            PaywallScreen(
+                                onBackClick = {
+                                    showPaywall = false
+                                },
+                                onStartTrialClick = {
+                                    coroutineScope.launch {
+                                        preferences.markAsPaid()
 
-                        when {
-
-                            // Paywall screen
-                            showPaywall && !isPaid -> {
-
-                                PaywallScreen(
-                                    onBackClick = {
+                                        isPaid = true
                                         showPaywall = false
-                                    },
-
-                                    onStartTrialClick = {
-                                        coroutineScope.launch {
-
-                                            preferences.markAsPaid()
-
-                                            isPaid = true
-                                            showPaywall = false
-                                            selectedKitchen = null
-
-                                            analytics.trackEvent(
-                                                "purchase_completed"
-                                            )
-                                        }
-                                    },
-
-                                    modifier = Modifier.padding(innerPadding)
-                                )
-                            }
-
-                            // Kitchen List screen
-                            selectedKitchen == null -> {
-
-                                KitchenListScreen(
-                                    viewModel = kitchenViewModel,
-                                    onKitchenClick = { kitchen ->
-
-                                        selectedKitchen = kitchen
+                                        selectedKitchenId = null
 
                                         analytics.trackEvent(
-                                            "kitchen_details_opened"
+                                            "purchase_completed"
                                         )
-                                    },
-                                    modifier = Modifier.padding(innerPadding)
-                                )
+                                    }
+                                },
+                                modifier = Modifier.padding(innerPadding)
+                            )
+                        }
+
+                        // Screen 2: Restore selected kitchen details.
+                        selectedKitchenId != null && selectedKitchen != null -> {
+                            KitchenDetailsScreen(
+                                kitchen = selectedKitchen,
+                                onBackClick = {
+                                    selectedKitchenId = null
+                                },
+                                onSubscribeClick = {
+                                    if (!isPaid) {
+                                        showPaywall = true
+                                        analytics.trackEvent("paywall_viewed")
+                                    }
+                                },
+                                isPaid = isPaid,
+                                modifier = Modifier.padding(innerPadding)
+                            )
+                        }
+
+                        // Wait for kitchen data if restoring a saved ID.
+                        selectedKitchenId != null && kitchenUiState.isLoading -> {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .padding(innerPadding),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                CircularProgressIndicator()
                             }
+                        }
 
-                            // Kitchen Details screen
-                            else -> {
+                        // Screen 1: Kitchen List
+                        else -> {
+                            KitchenListScreen(
+                                viewModel = kitchenViewModel,
+                                onKitchenClick = { kitchen ->
+                                    selectedKitchenId = kitchen.id
 
-                                KitchenDetailsScreen(
-                                    kitchen = selectedKitchen!!,
-
-                                    onBackClick = {
-                                        selectedKitchen = null
-                                    },
-
-                                    onSubscribeClick = {
-                                        if (!isPaid) {
-                                            showPaywall = true
-
-                                            analytics.trackEvent(
-                                                "paywall_viewed"
-                                            )
-                                        }
-                                    },
-
-                                    isPaid = isPaid,
-
-                                    modifier = Modifier.padding(innerPadding)
-                                )
-                            }
+                                    analytics.trackEvent(
+                                        "kitchen_details_opened"
+                                    )
+                                },
+                                modifier = Modifier.padding(innerPadding)
+                            )
                         }
                     }
                 }
