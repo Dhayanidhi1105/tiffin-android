@@ -25,9 +25,10 @@ import com.dhaya.tiffin.data.model.Kitchen
 fun KitchenDetailsScreen(
     kitchen: Kitchen,
     onBackClick: () -> Unit,
-    onSubscribeClick: () -> Unit
+    onSubscribeClick: () -> Unit,
+    isPaid: Boolean = false,
+    modifier: Modifier = Modifier
 ) {
-    // Weekday names for the weekly menu
     val days = listOf(
         "Monday",
         "Tuesday",
@@ -39,32 +40,28 @@ fun KitchenDetailsScreen(
     )
 
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
 
-        // Back button
         TextButton(onClick = onBackClick) {
             Text("← Back to kitchens")
         }
 
-        // Kitchen name
         Text(
             text = kitchen.name,
             style = MaterialTheme.typography.headlineMedium
         )
 
-        // Cuisine
         Text(
             text = kitchen.cuisine,
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
 
-        // Kitchen information
         Card(
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -91,13 +88,11 @@ fun KitchenDetailsScreen(
             }
         }
 
-        // Weekly menu heading
         Text(
             text = "Weekly Menu",
             style = MaterialTheme.typography.titleLarge
         )
 
-        // Display seven menu items
         kitchen.weeklyMenu.forEachIndexed { index, meal ->
             Card(
                 modifier = Modifier.fillMaxWidth()
@@ -122,12 +117,18 @@ fun KitchenDetailsScreen(
             }
         }
 
-        // Subscribe button
         Button(
             onClick = onSubscribeClick,
+            enabled = !isPaid,
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Subscribe")
+            Text(
+                text = if (isPaid) {
+                    "Subscription Active ✓"
+                } else {
+                    "Subscribe"
+                }
+            )
         }
     }
 }
